@@ -1,0 +1,473 @@
+/* ==========================================================================
+   BASE — design tokens, reset, typography, buttons, form elements
+   ========================================================================== */
+
+:root {
+  /* color palette — royal school theme
+     royal blue identity · deep green secondary · rich magenta accent · silver details */
+  --white: #ffffff;
+  --ink: #12264e;            /* headings, strong text (deep royal navy) */
+  --ink-soft: #3d4c68;       /* body text */
+  --muted: #67748c;          /* secondary text, silver-slate */
+
+  --blue: #1f4ba3;           /* ROYAL BLUE — primary */
+  --blue-deep: #173a82;
+  --blue-ink: #12295c;
+  --blue-50: #f2f6fc;
+  --blue-100: #e6edf9;
+  --blue-200: #c9d7f0;
+
+  --green: #14663f;          /* DEEP GREEN — secondary */
+  --green-deep: #0e4f31;
+  --green-50: #eef7f1;
+  --green-100: #d8ecdf;
+
+  --magenta: #a6246c;        /* RICH MAGENTA — accent (used sparingly) */
+  --magenta-deep: #861b56;
+  --magenta-50: #fbf0f6;
+  --magenta-100: #f2d9e7;
+
+  /* --- vibrant spectrum additions (colour revision) --- */
+  --cyan: #0891b2;           /* CYAN — fresh secondary accent */
+  --cyan-deep: #0d7e9c;
+  --cyan-50: #eaf9fd;
+  --cyan-100: #d2eef7;
+
+  --pink: #d6448c;           /* PINK — warm family accent */
+  --pink-deep: #b82e72;
+  --pink-50: #fdeef5;
+  --pink-100: #f9d4e6;
+
+  --emerald: #0f7a4a;        /* deeper emerald for strong marks (green family unchanged) */
+
+  --amber: #c98a04;          /* YELLOW (darkened for text-safe contrast) */
+  --amber-deep: #a2701a;
+  --yellow-50: #fdf7dd;
+  --yellow-100: #f8eab6;
+
+  --navy: #101f3c;           /* footer / hero overlay — deep royal navy */
+  --navy-2: #1a2d52;
+
+  --silver: #c8cfd9;         /* SILVER — borders, highlights, premium details */
+  --silver-dark: #aab4c4;
+  --line: #e3e8f0;
+  --line-soft: #eef1f6;
+  --bg-tint: #f9fbfd;
+
+  --danger: #b03a3a;
+  --danger-soft: #fdf1f1;
+
+  --radius: 14px;
+  --radius-sm: 10px;
+
+  --shadow-sm: 0 1px 2px rgba(18, 38, 78, 0.07);
+  --shadow-md: 0 10px 28px -14px rgba(18, 38, 78, 0.24);
+  --shadow-lg: 0 24px 48px -20px rgba(18, 38, 78, 0.3);
+
+  --nav-h: 78px;
+
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: rgba(31, 75, 163, 0.18);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(31, 75, 163, 0.4);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- typography ---------- */
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h3,
+h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: clamp(2.35rem, 4.6vw, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+}
+
+p.lead {
+  font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+  color: var(--ink-soft);
+}
+
+/* ---------- layout helpers ---------- */
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.section {
+  padding-block: clamp(56px, 8vw, 88px);
+}
+
+.section--tint {
+  background: #edf8fc;           /* light cyan wash */
+  border-block: 1px solid #d6eef6;
+}
+
+.section--green {
+  background: linear-gradient(180deg, var(--white), #ecf9ef);  /* light green wash */
+  border-block: 1px solid #d5efdc;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  background: var(--magenta);
+  border-radius: 2px;
+}
+
+.eyebrow--bare::before {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.22s var(--ease),
+    border-color 0.22s var(--ease),
+    color 0.22s var(--ease),
+    box-shadow 0.22s var(--ease),
+    transform 0.22s var(--ease);
+}
+
+.btn svg {
+  flex: none;
+  transition: transform 0.22s var(--ease);
+}
+
+.btn:hover svg:last-child:not(:first-child) {
+  transform: translateX(2px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 8px 18px -10px rgba(31, 75, 163, 0.65);
+}
+
+.btn--primary:hover {
+  background: var(--blue-deep);
+  box-shadow: 0 10px 22px -10px rgba(23, 89, 158, 0.7);
+  transform: translateY(-1px);
+}
+
+.btn--green {
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 8px 18px -10px rgba(20, 102, 63, 0.6);
+}
+
+.btn--green:hover {
+  background: var(--green-deep);
+  transform: translateY(-1px);
+}
+
+.btn--outline {
+  background: var(--white);
+  border-color: var(--blue-200);
+  color: var(--blue-ink);
+}
+
+.btn--outline:hover {
+  background: var(--blue-50);
+  border-color: var(--blue);
+  transform: translateY(-1px);
+}
+
+.btn--light {
+  background: var(--white);
+  color: var(--blue-ink);
+}
+
+.btn--light:hover {
+  background: var(--blue-50);
+  transform: translateY(-1px);
+}
+
+.btn--ghost-light {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
+}
+
+.btn--ghost-light:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.btn--lg {
+  padding: 1rem 1.75rem;
+  font-size: 1rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- form elements ---------- */
+.input,
+.select,
+.textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.78rem 0.95rem;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(31, 75, 163, 0.12);
+}
+
+.input.is-invalid,
+.select.is-invalid,
+.textarea.is-invalid {
+  border-color: var(--danger);
+}
+
+.input.is-invalid:focus,
+.select.is-invalid:focus,
+.textarea.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(195, 69, 69, 0.12);
+}
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23677d92' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.4rem;
+}
+
+/* ---------- small tag ---------- */
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-ink);
+  background: var(--blue-100);
+  border: 1px solid var(--blue-200);
+  padding: 0.28rem 0.6rem;
+  border-radius: 6px;
+}
+
+.tag--green {
+  color: var(--green-deep);
+  background: var(--green-50);
+  border-color: var(--green-100);
+}
+
+.tag--magenta {
+  color: var(--magenta-deep);
+  background: var(--magenta-50);
+  border-color: var(--magenta-100);
+}
+
+.tag--silver {
+  color: var(--ink-soft);
+  background: var(--line-soft);
+  border-color: var(--silver);
+}
+
+/* ---------- small helpers ---------- */
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SKIP LINK — hidden until a keyboard user tabs to it (first focusable item)
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% -120%;
+  z-index: 200;
+  padding: 0.7rem 1.2rem;
+  background: var(--blue);
+  color: var(--white);
+  font-weight: 600;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 8px 22px rgba(16, 31, 60, 0.28);
+  transition: translate 0.18s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  translate: -50% 0;
+}
+
+/* The <main> receives focus programmatically — never show a focus ring on it. */
+#main-content:focus,
+#main-content:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
